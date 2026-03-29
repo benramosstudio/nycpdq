@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "name": "Cafe Patoro",
+        "neighborhood": "FiDi",
+        "address": "223 Front St, New York, NY 10038",
+        "coordinates": [-74.0024, 40.7073],
+        "image": "patoro.png"
+    },
+    {
+        "id": 2,
+        "name": "Berimbau",
+        "neighborhood": "West Village",
+        "address": "7 Carmine St, New York, NY 10014",
+        "coordinates": [-74.0019, 40.7299],
+        "image": "berimbau.png"
+    },
+    {
+        "id": 3,
+        "name": "Rice X Beans",
+        "neighborhood": "Hell's Kitchen",
+        "address": "744 9th Ave, New York, NY 10019",
+        "coordinates": [-73.9897, 40.7629],
+        "image": "ricexbean.png"
+    },
+    {
+        "id": 4,
+        "name": "Beija Flor",
+        "neighborhood": "LIC",
+        "address": "38-02 29th St, Long Island City, NY 11101",
+        "coordinates": [-73.9372, 40.7527],
+        "image": "beija.png"
+    },
+    {
+        "id": 5,
+        "name": "New York Pao de Queijo",
+        "neighborhood": "Astoria",
+        "address": "31-90 30th St, Astoria, NY 11106",
+        "coordinates": [-73.9214, 40.7661],
+        "image": "nycpdq.png"
+    },
+    {
+        "id": 6,
+        "name": "Bela Aurora",
+        "neighborhood": "LIC",
+        "address": "32-30 Steinway St, Long Island City, NY 11103",
+        "coordinates": [-73.9181, 40.7595],
+        "image": "aurora.png"
+    }
+]

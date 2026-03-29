@@ -1,0 +1,113 @@
+[
+    {
+        "id": 1,
+        "name": "Berimbau",
+        "neighborhood": "Midtown",
+        "address": "3 West 36th St, New York, NY 10018",
+        "coordinates": [
+            -73.9851,
+            40.7503
+        ],
+        "notes": "",
+        "rating": 8.2,
+        "image": "berimbau.png"
+    },
+    {
+        "id": 2,
+        "name": "Kona Coffee Roasters",
+        "neighborhood": "East Village",
+        "address": "57 2nd Ave, New York, NY 10003",
+        "coordinates": [
+            -73.9897,
+            40.7267
+        ],
+        "notes": "",
+        "rating": 6.8,
+        "image": "kona.png"
+    },
+    {
+        "id": 3,
+        "name": "TAP Brazilian Café",
+        "neighborhood": "Upper West Side",
+        "address": "267 Columbus Ave, New York, NY 10023",
+        "coordinates": [
+            -73.9764,
+            40.7779
+        ],
+        "notes": "",
+        "rating": 3.9,
+        "image": "tap.png"
+    },
+    {
+        "id": 4,
+        "name": "Cafe Patoro",
+        "neighborhood": "FiDi",
+        "address": "223 Front St, New York, NY 10038",
+        "coordinates": [
+            -74.0024,
+            40.7073
+        ],
+        "rating": 7.7,
+        "image": "patoro.png"
+    },
+    {
+        "id": 5,
+        "name": "Berimbau",
+        "neighborhood": "West Village",
+        "address": "7 Carmine St, New York, NY 10014",
+        "coordinates": [
+            -74.0019,
+            40.7299
+        ],
+        "rating": 8.6,
+        "image": "berimbau_wv.png"
+    },
+    {
+        "id": 6,
+        "name": "Rice X Beans",
+        "neighborhood": "Hell's Kitchen",
+        "address": "744 9th Ave, New York, NY 10019",
+        "coordinates": [
+            -73.9897,
+            40.7629
+        ],
+        "rating": 5.1,
+        "image": "ricexbean.png"
+    },
+    {
+        "id": 7,
+        "name": "Beija Flor",
+        "neighborhood": "LIC",
+        "address": "38-02 29th St, Long Island City, NY 11101",
+        "coordinates": [
+            -73.9372,
+            40.7527
+        ],
+        "rating": 7.9,
+        "image": "beija.png"
+    },
+    {
+        "id": 8,
+        "name": "New York Pao de Queijo",
+        "neighborhood": "Astoria",
+        "address": "31-90 30th St, Astoria, NY 11106",
+        "coordinates": [
+            -73.9214,
+            40.7661
+        ],
+        "rating": 5.0,
+        "image": "nycpdq.png"
+    },
+    {
+        "id": 9,
+        "name": "Bela Aurora",
+        "neighborhood": "LIC",
+        "address": "32-30 Steinway St, Long Island City, NY 11103",
+        "coordinates": [
+            -73.9181,
+            40.7595
+        ],
+        "rating": 5.8,
+        "image": "aurora.png"
+    }
+]

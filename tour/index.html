@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDQ Tour - NYC Pao de Queijo</title>
+    <link rel="icon" type="image/png" href="/imgs/berimbau.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bread: '#E8A849',
+                        breadLight: '#F5C872',
+                        dark: '#0A0A0A',
+                        darkCard: '#141414'
+                    },
+                    fontFamily: {
+                        display: ['"Libre Baskerville"', 'serif'],
+                        mono: ['DM Mono', 'monospace'],
+                        grotesk: ['"Space Grotesk"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+        }
+
+        #map {
+            position: absolute;
+            inset: 0;
+        }
+
+        .mapboxgl-popup-content {
+            background: #141414;
+            border-radius: 4px;
+            padding: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #262626;
+        }
+
+        .mapboxgl-popup-tip {
+            border-top-color: #141414;
+        }
+
+        .mapboxgl-popup-close-button {
+            color: #888;
+            font-size: 20px;
+            padding: 4px 10px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .mapboxgl-popup-close-button:hover {
+            color: #E8A849;
+            background: transparent;
+        }
+
+        .mapboxgl-ctrl-attrib {
+            background: rgba(10, 10, 10, 0.8) !important;
+        }
+
+        .mapboxgl-ctrl-attrib a {
+            color: #666 !important;
+        }
+
+        .mapboxgl-ctrl-group {
+            background: #141414 !important;
+            border: 1px solid #333 !important;
+            border-radius: 6px !important;
+        }
+
+        .mapboxgl-ctrl-group button {
+            background-color: transparent !important;
+            border-color: #333 !important;
+        }
+
+        .mapboxgl-ctrl-group button:hover {
+            background-color: #222 !important;
+        }
+
+        .mapboxgl-ctrl-icon {
+            filter: invert(0.7) !important;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white min-h-screen overflow-hidden">
+    <div id="map"></div>
+
+    <header class="absolute top-0 left-0 right-0 z-10 p-6 pointer-events-none">
+        <div class="flex items-center justify-between">
+            <div class="pointer-events-auto">
+                <span class="font-display text-2xl md:text-3xl text-bread tracking-tight font-semibold">nycpdq</span>
+            </div>
+        </div>
+    </header>
+
+
+    <script src="../config.js"></script>
+    <script>
+        mapboxgl.accessToken = CONFIG.MAPBOX_TOKEN;
+
+        const map = new mapboxgl.Map({
+            container: 'map',
+            style: 'mapbox://styles/mapbox/dark-v11',
+            center: [-40, 30],
+            zoom: 1.5,
+            projection: 'globe'
+        });
+
+        map.on('style.load', () => {
+            map.setFog({
+                'color': 'rgb(10, 10, 15)',
+                'high-color': 'rgb(20, 20, 30)',
+                'horizon-blend': 0.02,
+                'space-color': 'rgb(5, 5, 10)',
+                'star-intensity': 0.6
+            });
+        });
+
+        map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
+
+        let tourStopped = false;
+
+        ['mousedown', 'touchstart', 'wheel'].forEach(e => {
+            map.getCanvas().addEventListener(e, () => { tourStopped = true; }, { once: true });
+        });
+
+        async function animateTour() {
+            await sleep(800);
+            if (tourStopped) return;
+            await flyTo(spots[0].coordinates, 14, 3000);
+            for (let i = 1; i < spots.length; i++) {
+                await sleep(1500);
+                if (tourStopped) return;
+                await flyTo(spots[i].coordinates, 14, 2000);
+            }
+            await sleep(500);
+            if (tourStopped) return;
+            await flyTo([-73.95, 40.74], 11, 2500);
+        }
+
+        function sleep(ms) {
+            return new Promise(r => setTimeout(r, ms));
+        }
+
+        function flyTo(center, zoom, duration) {
+            return new Promise(resolve => {
+                map.once('moveend', resolve);
+                map.flyTo({ center, zoom, duration, essential: true });
+            });
+        }
+
+        let spots = [];
+        let ratings = {};
+
+        const API_URL = '/api/ratings';
+
+        function getUserId() {
+            let uid = document.cookie.match(/nycpdq_uid=([^;]+)/)?.[1];
+            if (!uid) {
+                uid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+                document.cookie = `nycpdq_uid=${uid};path=/;max-age=31536000`;
+            }
+            return uid;
+        }
+        const USER_ID = getUserId();
+
+        async function loadSpots() {
+            const spotsRes = await fetch('/tour/spots.json');
+            spots = await spotsRes.json();
+            await refreshRatings();
+            renderMarkers();
+            setInterval(refreshRatings, 5000);
+        }
+
+        async function refreshRatings() {
+            try {
+                const res = await fetch(API_URL);
+                ratings = await res.json();
+                document.querySelectorAll('[id^="rating-"]').forEach(el => {
+                    const id = el.id.replace('rating-', '');
+                    el.innerHTML = getRatingHTML(id);
+                });
+            } catch (e) { }
+        }
+
+        async function submitRating(spotId, score) {
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ spot_id: spotId, score, user_id: USER_ID })
+                });
+                const res = await fetch(API_URL);
+                ratings = await res.json();
+            } catch (e) { }
+        }
+
+        function getRatingHTML(spotId) {
+            const r = ratings[String(spotId)];
+            if (r) {
+                return `<span class="font-mono text-xs bg-bread/20 text-bread px-1.5 py-0.5 rounded">${r.average} <span class="text-neutral-500">(${r.count})</span></span>`;
+            }
+            return '<span class="font-mono text-xs text-neutral-600">no ratings</span>';
+        }
+
+        function getPopupHTML(props) {
+            const id = String(props.id);
+            return `
+                <div class="p-4 min-w-[220px]">
+                    <div class="text-center">
+                        <h3 class="font-grotesk font-medium text-white text-lg">${props.name}</h3>
+                        <p class="font-mono text-xs text-neutral-500 mt-1">${props.neighborhood} / ${props.address}</p>
+                        <div id="rating-${id}" class="mt-2">${getRatingHTML(id)}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function renderMarkers() {
+            const coords = spots.map(s => s.coordinates.join(',')).join(';');
+            const routeUrl = `https://api.mapbox.com/directions/v5/mapbox/driving/${coords}?geometries=geojson&overview=full&access_token=${mapboxgl.accessToken}`;
+            const routeRes = await fetch(routeUrl);
+            const routeData = await routeRes.json();
+
+            if (routeData.routes && routeData.routes[0]) {
+                map.addSource('route', {
+                    type: 'geojson',
+                    data: {
+                        type: 'Feature',
+                        geometry: routeData.routes[0].geometry
+                    }
+                });
+
+                map.addLayer({
+                    id: 'route-line',
+                    type: 'line',
+                    source: 'route',
+                    layout: {
+                        'line-join': 'round',
+                        'line-cap': 'round'
+                    },
+                    paint: {
+                        'line-color': '#E8A849',
+                        'line-width': 4,
+                        'line-opacity': 0.8
+                    }
+                });
+            }
+
+            for (let i = 0; i < spots.length; i++) {
+                const spot = spots[i];
+                const img = await new Promise((resolve, reject) => {
+                    const image = new Image();
+                    image.crossOrigin = 'anonymous';
+                    image.onload = () => resolve(image);
+                    image.onerror = reject;
+                    image.src = `/imgs/${spot.image}`;
+                });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+
+                const badgeSize = img.width * 0.22;
+                const badgeX = img.width - badgeSize * 0.7;
+                const badgeY = badgeSize * 0.7;
+                ctx.beginPath();
+                ctx.arc(badgeX, badgeY, badgeSize / 2, 0, Math.PI * 2);
+                ctx.fillStyle = '#E8A849';
+                ctx.fill();
+
+                ctx.fillStyle = '#0A0A0A';
+                ctx.font = `bold ${badgeSize * 0.6}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(String(i + 1), badgeX, badgeY);
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                map.addImage(`spot-${i}`, { width: canvas.width, height: canvas.height, data: imageData.data });
+            }
+
+            map.addSource('spots', {
+                type: 'geojson',
+                data: {
+                    type: 'FeatureCollection',
+                    features: spots.map((spot, i) => ({
+                        type: 'Feature',
+                        geometry: { type: 'Point', coordinates: spot.coordinates },
+                        properties: { id: spot.id, name: spot.name, neighborhood: spot.neighborhood, address: spot.address, image: `spot-${i}` }
+                    }))
+                }
+            });
+
+            map.addLayer({
+                id: 'spots-layer',
+                type: 'symbol',
+                source: 'spots',
+                layout: {
+                    'icon-image': ['get', 'image'],
+                    'icon-size': ['interpolate', ['linear'], ['zoom'], 1, 0.0075, 12, 0.06, 22, 0.06],
+                    'icon-allow-overlap': true
+                }
+            });
+
+            map.on('click', 'spots-layer', (e) => {
+                const props = e.features[0].properties;
+                const coords = e.features[0].geometry.coordinates.slice();
+                new mapboxgl.Popup({ offset: 15, maxWidth: '280px' })
+                    .setLngLat(coords)
+                    .setHTML(getPopupHTML(props))
+                    .addTo(map);
+            });
+
+            map.on('mouseenter', 'spots-layer', () => map.getCanvas().style.cursor = 'pointer');
+            map.on('mouseleave', 'spots-layer', () => map.getCanvas().style.cursor = '');
+
+            animateTour();
+        }
+
+        map.on('load', loadSpots);
+    </script>
+</body>
+
+</html>

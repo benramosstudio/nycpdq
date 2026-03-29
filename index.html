@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYC Pão de Queijo</title>
+    <link rel="icon" type="image/png" href="/imgs/berimbau.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.js"></script>
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Baskerville:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bread: '#E8A849',
+                        breadLight: '#F5C872',
+                        dark: '#0A0A0A',
+                        darkCard: '#141414'
+                    },
+                    fontFamily: {
+                        display: ['"Libre Baskerville"', 'serif'],
+                        mono: ['DM Mono', 'monospace'],
+                        grotesk: ['"Space Grotesk"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+        }
+
+        #map {
+            position: absolute;
+            inset: 0;
+        }
+
+        .marker {
+            width: 36px;
+            height: 36px;
+            background-image: url('/berimbau.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .marker:hover {
+            transform: scale(1.15);
+        }
+
+        .mapboxgl-popup-content {
+            background: #141414;
+            border-radius: 4px;
+            padding: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid #262626;
+        }
+
+        .mapboxgl-popup-tip {
+            border-top-color: #141414;
+        }
+
+        .mapboxgl-popup-close-button {
+            color: #888;
+            font-size: 18px;
+            padding: 8px 12px;
+        }
+
+        .mapboxgl-popup-close-button:hover {
+            color: #E8A849;
+            background: transparent;
+        }
+
+        .mapboxgl-ctrl-attrib {
+            background: rgba(10, 10, 10, 0.8) !important;
+        }
+
+        .mapboxgl-ctrl-attrib a {
+            color: #666 !important;
+        }
+
+        .mapboxgl-ctrl-group {
+            background: #141414 !important;
+            border: 1px solid #333 !important;
+            border-radius: 6px !important;
+        }
+
+        .mapboxgl-ctrl-group button {
+            background-color: transparent !important;
+            border-color: #333 !important;
+        }
+
+        .mapboxgl-ctrl-group button:hover {
+            background-color: #222 !important;
+        }
+
+        .mapboxgl-ctrl-group button span {
+            filter: invert(1) !important;
+        }
+
+        .mapboxgl-ctrl-icon {
+            filter: invert(0.7) !important;
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-white min-h-screen overflow-hidden">
+    <div id="map"></div>
+
+    <header class="absolute top-0 left-0 right-0 z-10 p-6 pointer-events-none">
+        <div class="flex items-center justify-between">
+            <div class="pointer-events-auto">
+                <h1 class="font-display text-2xl md:text-3xl text-bread tracking-tight font-semibold">nycpdq</h1>
+            </div>
+        </div>
+    </header>
+
+
+
+
+    <script src="config.js"></script>
+    <script>
+        mapboxgl.accessToken = CONFIG.MAPBOX_TOKEN;
+
+        const map = new mapboxgl.Map({
+            container: 'map',
+            style: 'mapbox://styles/mapbox/dark-v11',
+            center: [-40, 30],
+            zoom: 1.5,
+            projection: 'globe'
+        });
+
+        map.on('style.load', () => {
+            map.setFog({
+                'color': 'rgb(10, 10, 15)',
+                'high-color': 'rgb(20, 20, 30)',
+                'horizon-blend': 0.02,
+                'space-color': 'rgb(5, 5, 10)',
+                'star-intensity': 0.6
+            });
+        });
+
+        map.on('load', () => {
+            setTimeout(() => {
+                map.flyTo({
+                    center: [-73.98, 40.74],
+                    zoom: 12,
+                    duration: 4000,
+                    essential: true
+                });
+            }, 800);
+        });
+
+        map.addControl(new mapboxgl.NavigationControl(), 'bottom-right');
+
+        let spots = [];
+        const markers = [];
+
+        async function loadSpots() {
+            try {
+                const response = await fetch('/spots.json?v=' + Date.now());
+                spots = await response.json();
+                renderMarkers();
+            } catch (error) {
+                console.error('Error loading spots:', error);
+            }
+        }
+
+        async function renderMarkers() {
+            const uniqueImages = [...new Set(spots.map(s => s.image))];
+
+            for (const imgName of uniqueImages) {
+                await new Promise((resolve, reject) => {
+                    map.loadImage(`/imgs/${imgName}`, (error, image) => {
+                        if (error) reject(error);
+                        map.addImage(imgName, image);
+                        resolve();
+                    });
+                });
+            }
+
+            map.addSource('spots', {
+                type: 'geojson',
+                data: {
+                    type: 'FeatureCollection',
+                    features: spots.map(spot => ({
+                        type: 'Feature',
+                        geometry: {
+                            type: 'Point',
+                            coordinates: spot.coordinates
+                        },
+                        properties: {
+                            id: spot.id,
+                            name: spot.name,
+                            neighborhood: spot.neighborhood,
+                            address: spot.address,
+                            notes: spot.notes || '',
+                            rating: spot.rating,
+                            image: spot.image
+                        }
+                    }))
+                }
+            });
+
+            map.addLayer({
+                id: 'spots-layer',
+                type: 'symbol',
+                source: 'spots',
+                layout: {
+                    'icon-image': ['get', 'image'],
+                    'icon-size': [
+                        'interpolate',
+                        ['linear'],
+                        ['zoom'],
+                        1, 0.0075,
+                        12, 0.06,
+                        22, 0.06
+                    ],
+                    'icon-allow-overlap': true
+                }
+            });
+
+            map.on('click', 'spots-layer', (e) => {
+                const props = e.features[0].properties;
+                const coords = e.features[0].geometry.coordinates.slice();
+
+                new mapboxgl.Popup({ offset: 15 })
+                    .setLngLat(coords)
+                    .setHTML(`
+                        <div class="p-3 pr-8 min-w-[200px]">
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="font-grotesk font-medium text-white">${props.name}</h3>
+                                ${props.rating ? `<span class="font-mono text-xs bg-bread/20 text-bread px-1.5 py-0.5 rounded">${props.rating}</span>` : ''}
+                            </div>
+                            <p class="font-mono text-xs text-neutral-500 mt-1">${props.neighborhood} / ${props.address}</p>
+                        </div>
+                    `)
+                    .addTo(map);
+            });
+
+            map.on('mouseenter', 'spots-layer', () => {
+                map.getCanvas().style.cursor = 'pointer';
+            });
+
+            map.on('mouseleave', 'spots-layer', () => {
+                map.getCanvas().style.cursor = '';
+            });
+        }
+
+        function renderRating(rating) {
+            let html = '';
+            const fullDots = Math.floor(rating);
+            const partial = rating - fullDots;
+            for (let i = 0; i < 10; i++) {
+                if (i < fullDots) {
+                    html += `<span class="text-bread">&#9679;</span>`;
+                } else if (i === fullDots && partial > 0) {
+                    html += `<span style="background: linear-gradient(90deg, #E8A849 ${partial * 100}%, #404040 ${partial * 100}%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">&#9679;</span>`;
+                } else {
+                    html += `<span class="text-neutral-700">&#9679;</span>`;
+                }
+            }
+            return html;
+        }
+
+        map.on('load', loadSpots);
+    </script>
+</body>
+
+</html>
