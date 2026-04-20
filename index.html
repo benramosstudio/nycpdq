@@ -177,23 +177,57 @@
         }
 
         async function renderMarkers() {
-            const uniqueImages = [...new Set(spots.map(s => s.image))];
-
-            for (const imgName of uniqueImages) {
-                await new Promise((resolve, reject) => {
-                    map.loadImage(`/imgs/${imgName}`, (error, image) => {
-                        if (error) reject(error);
-                        map.addImage(imgName, image);
-                        resolve();
-                    });
+            for (let i = 0; i < spots.length; i++) {
+                const spot = spots[i];
+                const img = await new Promise((resolve, reject) => {
+                    const image = new Image();
+                    image.crossOrigin = 'anonymous';
+                    image.onload = () => resolve(image);
+                    image.onerror = reject;
+                    image.src = `/imgs/${spot.image}`;
                 });
+
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+
+                if (spot.rating) {
+                    const badgeH = img.width * 0.28;
+                    const badgeW = img.width * 0.44;
+                    const badgeX = img.width - badgeW - img.width * 0.02;
+                    const badgeY = img.width * 0.02;
+                    const r = badgeH * 0.25;
+                    ctx.beginPath();
+                    ctx.moveTo(badgeX + r, badgeY);
+                    ctx.lineTo(badgeX + badgeW - r, badgeY);
+                    ctx.quadraticCurveTo(badgeX + badgeW, badgeY, badgeX + badgeW, badgeY + r);
+                    ctx.lineTo(badgeX + badgeW, badgeY + badgeH - r);
+                    ctx.quadraticCurveTo(badgeX + badgeW, badgeY + badgeH, badgeX + badgeW - r, badgeY + badgeH);
+                    ctx.lineTo(badgeX + r, badgeY + badgeH);
+                    ctx.quadraticCurveTo(badgeX, badgeY + badgeH, badgeX, badgeY + badgeH - r);
+                    ctx.lineTo(badgeX, badgeY + r);
+                    ctx.quadraticCurveTo(badgeX, badgeY, badgeX + r, badgeY);
+                    ctx.closePath();
+                    ctx.fillStyle = '#E8A849';
+                    ctx.fill();
+                    ctx.fillStyle = '#0A0A0A';
+                    ctx.font = `bold ${badgeH * 0.65}px sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(String(spot.rating), badgeX + badgeW / 2, badgeY + badgeH / 2);
+                }
+
+                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                map.addImage(`spot-${i}`, { width: canvas.width, height: canvas.height, data: imageData.data });
             }
 
             map.addSource('spots', {
                 type: 'geojson',
                 data: {
                     type: 'FeatureCollection',
-                    features: spots.map(spot => ({
+                    features: spots.map((spot, i) => ({
                         type: 'Feature',
                         geometry: {
                             type: 'Point',
@@ -206,7 +240,7 @@
                             address: spot.address,
                             notes: spot.notes || '',
                             rating: spot.rating,
-                            image: spot.image
+                            image: `spot-${i}`
                         }
                     }))
                 }
