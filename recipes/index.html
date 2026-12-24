@@ -35,6 +35,74 @@
         body {
             background-color: #0A0A0A;
         }
+
+        .recipe-grid {
+            width: 100%;
+            min-width: 58rem;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-top: 1px solid #404040;
+            border-left: 1px solid #404040;
+            font-size: 0.8125rem;
+            line-height: 1.4;
+        }
+
+        .recipe-grid th,
+        .recipe-grid td {
+            border-right: 1px solid #404040;
+            border-bottom: 1px solid #404040;
+            padding: 0.625rem 0.75rem;
+            text-align: left;
+            vertical-align: middle;
+            font-weight: 400;
+        }
+
+        .recipe-grid th {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            width: 14rem;
+            background: #141414;
+        }
+
+        .recipe-grid .prep {
+            background: #1C1C1C;
+        }
+
+        .recipe-grid .prep span {
+            position: sticky;
+            left: 0.75rem;
+        }
+
+        .recipe-grid .op {
+            background: #1C1C1C;
+            color: #D4D4D4;
+        }
+
+        .recipe-grid .op b {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #E8A849;
+            font-weight: 500;
+        }
+
+        .recipe-grid .qty {
+            display: block;
+            color: #E8A849;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .recipe-grid .note {
+            display: block;
+            color: #A3A3A3;
+        }
+
+        @media (max-width: 640px) {
+            .recipe-grid th {
+                width: 8.5rem;
+                min-width: 8.5rem;
+            }
+        }
     </style>
 </head>
 
@@ -52,7 +120,64 @@
             </p>
             <p class="font-mono text-xs text-neutral-400 mt-5">about 26 rolls at 30 g / 25&ndash;28 min bake / weigh everything</p>
 
-            <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 mt-12">
+            <section aria-labelledby="grid" class="mt-12">
+                <h2 id="grid" class="font-display text-2xl text-bread">The recipe</h2>
+                <p id="grid-help" class="text-sm text-neutral-400 mt-2">Read left to right. Each step uses every ingredient it
+                    spans. Steps in the same column can happen at the same time.</p>
+                <div class="overflow-x-auto mt-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-bread" role="region" aria-labelledby="grid" aria-describedby="grid-help" tabindex="0">
+                    <table class="recipe-grid">
+                        <caption class="sr-only">Pão de queijo in tabular recipe notation</caption>
+                        <tbody>
+                            <tr>
+                                <td class="prep" colspan="7"><span>Preheat oven to 200&deg;C (400&deg;F)</span></td>
+                            </tr>
+                            <tr>
+                                <td class="prep" colspan="7"><span>Line a baking sheet with parchment</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">150 g</span><i lang="pt-BR">Polvilho azedo</i><span class="note">sour tapioca starch</span></th>
+                                <td class="op" rowspan="2"><b>Dampen</b>Rub water into <i lang="pt-BR">polvilho azedo</i> by hand until evenly damp and lump-free</td>
+                                <td class="op" rowspan="6"><b>Scald</b>Pour boiling liquid over damp <i lang="pt-BR">azedo</i>; mix vigorously to gelatinize <span class="whitespace-nowrap">(58&ndash;70&deg;C)</span></td>
+                                <td class="op" rowspan="7"><b>Fold and cool</b>Fold in unscalded <i lang="pt-BR">polvilho doce</i>; cool strictly below 50&deg;C (122&deg;F)</td>
+                                <td class="op" rowspan="8"><b>Emulsify</b>Add eggs in 2 halves, mixing until smooth, glossy and holds shape</td>
+                                <td class="op" rowspan="9"><b>Cheese</b>Fold in coarsely grated Canastra just until evenly distributed</td>
+                                <td class="op" rowspan="9"><b>Shape and bake</b>Roll ~30 g balls (oiled hands), space 2&Prime; apart. Bake <strong class="font-medium text-white">200&deg;C (400&deg;F) 10 min</strong>, then <strong class="font-medium text-white">180&deg;C (355&deg;F) 15&ndash;18 min</strong> until deep golden and dry-crisp</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">50 g</span>Water<span class="note">room temperature</span></th>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">125 g</span>Whole milk</th>
+                                <td class="op" rowspan="4"><b>Boil</b>Bring to a full boil (100&deg;C)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">35 g</span>Neutral oil<span class="note">sunflower or canola</span></th>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">25 g</span>Unsalted butter<span class="note">European-style, cultured</span></th>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">6 g</span>Fine sea salt</th>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">100 g</span><i lang="pt-BR">Polvilho doce</i><span class="note">sweet tapioca starch</span></th>
+                                <td colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">100 g</span>Cracked eggs<span class="note">~2 large, room temperature, lightly beaten</span></th>
+                                <td colspan="3"></td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><span class="qty">200 g</span>Queijo Canastra<span class="note">freshly and coarsely grated (<i lang="pt-BR">ralo grosso</i>)</span></th>
+                                <td colspan="4"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="font-mono text-xs text-neutral-400 mt-3">Tabular recipe notation by Michael Chu, <a href="https://www.cookingforengineers.com/" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-bread">Cooking for Engineers</a></p>
+            </section>
+
+            <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 mt-16">
                 <section aria-labelledby="ingredients" class="lg:col-span-2">
                     <div class="bg-darkCard border border-neutral-800 rounded p-5">
                         <h2 id="ingredients" class="font-display text-xl text-bread">Ingredients</h2>
@@ -71,13 +196,6 @@
                                     </th>
                                     <td class="font-mono text-bread text-right whitespace-nowrap py-2.5">150 g</td>
                                     <td class="font-mono text-neutral-400 text-right py-2.5">60</td>
-                                </tr>
-                                <tr>
-                                    <th scope="row" class="font-medium text-left py-2.5">Polvilho doce
-                                        <span class="block font-normal text-neutral-400">sweet cassava starch</span>
-                                    </th>
-                                    <td class="font-mono text-bread text-right whitespace-nowrap py-2.5">100 g</td>
-                                    <td class="font-mono text-neutral-400 text-right py-2.5">40</td>
                                 </tr>
                                 <tr>
                                     <th scope="row" class="font-medium text-left py-2.5">Water
@@ -106,15 +224,20 @@
                                     <td class="font-mono text-neutral-400 text-right py-2.5">10</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row" class="font-medium text-left py-2.5">Fine sea salt
-                                        <span class="block font-normal text-neutral-400">5 g if your Canastra is very salty</span>
-                                    </th>
+                                    <th scope="row" class="font-medium text-left py-2.5">Fine sea salt</th>
                                     <td class="font-mono text-bread text-right whitespace-nowrap py-2.5">6 g</td>
                                     <td class="font-mono text-neutral-400 text-right py-2.5">2.4</td>
                                 </tr>
                                 <tr>
+                                    <th scope="row" class="font-medium text-left py-2.5">Polvilho doce
+                                        <span class="block font-normal text-neutral-400">sweet cassava starch</span>
+                                    </th>
+                                    <td class="font-mono text-bread text-right whitespace-nowrap py-2.5">100 g</td>
+                                    <td class="font-mono text-neutral-400 text-right py-2.5">40</td>
+                                </tr>
+                                <tr>
                                     <th scope="row" class="font-medium text-left py-2.5">Eggs
-                                        <span class="block font-normal text-neutral-400">2 large, room temperature, added to feel</span>
+                                        <span class="block font-normal text-neutral-400">about 2 large, room temperature, lightly beaten</span>
                                     </th>
                                     <td class="font-mono text-bread text-right whitespace-nowrap py-2.5">100 g</td>
                                     <td class="font-mono text-neutral-400 text-right py-2.5">40</td>
@@ -128,9 +251,6 @@
                                 </tr>
                             </tbody>
                         </table>
-                        <p class="text-sm text-neutral-400 leading-relaxed mt-4 pt-4 border-t border-neutral-800">
-                            For about 13 rolls, halve everything and use 1 egg. Or make the full batch and freeze half.
-                        </p>
                     </div>
                 </section>
 
@@ -140,13 +260,20 @@
                         <li class="flex gap-4">
                             <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">1</span>
                             <div>
+                                <h3 class="font-medium text-white">Get the oven ready</h3>
+                                <p class="mt-1">Heat the oven to 200&deg;C (400&deg;F). Line a baking sheet with parchment.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">2</span>
+                            <div>
                                 <h3 class="font-medium text-white">Dampen the azedo</h3>
                                 <p class="mt-1">Put the polvilho azedo in a large heatproof bowl. Rub in the water by hand
                                     until every clump is gone and the starch is evenly damp.</p>
                             </div>
                         </li>
                         <li class="flex gap-4">
-                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">2</span>
+                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">3</span>
                             <div>
                                 <h3 class="font-medium text-white">Boil the milk, fat and salt</h3>
                                 <p class="mt-1">Bring the milk, oil, butter and salt to a full rolling boil, stirring so the
@@ -154,7 +281,7 @@
                             </div>
                         </li>
                         <li class="flex gap-4">
-                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">3</span>
+                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">4</span>
                             <div>
                                 <h3 class="font-medium text-white">Scald the azedo only</h3>
                                 <p class="mt-1">Pour the boiling liquid over the damp azedo all at once and stir hard until it
@@ -163,41 +290,39 @@
                             </div>
                         </li>
                         <li class="flex gap-4">
-                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">4</span>
-                            <div>
-                                <h3 class="font-medium text-white">Cool below 50&deg;C (122&deg;F)</h3>
-                                <p class="mt-1">Spread the paste up the sides of the bowl and turn it now and then. Check the
-                                    middle with a thermometer before you go on.</p>
-                            </div>
-                        </li>
-                        <li class="flex gap-4">
                             <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">5</span>
                             <div>
-                                <h3 class="font-medium text-white">Work in the doce</h3>
-                                <p class="mt-1">Add the polvilho doce, unscalded, and knead until there are no dry
-                                    streaks.</p>
+                                <h3 class="font-medium text-white">Fold in the doce, then cool below 50&deg;C (122&deg;F)</h3>
+                                <p class="mt-1">Fold in the polvilho doce, unscalded, until there are no dry streaks. Spread
+                                    the dough up the sides of the bowl and turn it now and then. Check the middle with a
+                                    thermometer before you go on.</p>
                             </div>
                         </li>
                         <li class="flex gap-4">
                             <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">6</span>
                             <div>
-                                <h3 class="font-medium text-white">Add eggs and cheese, and read the dough</h3>
-                                <p class="mt-1">Work in the first egg until it disappears. Beat the second and add half. Fold
-                                    in the Canastra, then add the rest of the egg a spoonful at a time. Stop when the dough is
-                                    glossy, slightly sticky and holds its shape. You may not need it all.</p>
+                                <h3 class="font-medium text-white">Add the eggs in two halves</h3>
+                                <p class="mt-1">Work in half the beaten egg until it disappears, then add the rest. Keep mixing
+                                    until the dough is smooth and glossy and holds its shape.</p>
                             </div>
                         </li>
                         <li class="flex gap-4">
                             <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">7</span>
                             <div>
-                                <h3 class="font-medium text-white">Shape</h3>
-                                <p class="mt-1">Heat the oven to 200&deg;C (400&deg;F). With oiled hands, roll 30 g balls and
-                                    set them 5 cm (2 in) apart on parchment. If the dough is too soft to roll, chill it for
-                                    30 minutes.</p>
+                                <h3 class="font-medium text-white">Fold in the Canastra</h3>
+                                <p class="mt-1">Fold just until the cheese is evenly distributed.</p>
                             </div>
                         </li>
                         <li class="flex gap-4">
                             <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">8</span>
+                            <div>
+                                <h3 class="font-medium text-white">Shape</h3>
+                                <p class="mt-1">With oiled hands, roll 30 g balls and set them 5 cm (2 in) apart on the
+                                    parchment. If the dough is too soft to roll, chill it for 30 minutes.</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <span class="font-mono text-sm text-bread pt-0.5 w-4 shrink-0">9</span>
                             <div>
                                 <h3 class="font-medium text-white">Bake hot, then lower</h3>
                                 <p class="mt-1">Bake one tray at a time: 10 minutes at 200&deg;C (400&deg;F), then 15&ndash;18
@@ -212,10 +337,6 @@
                             <dt class="font-medium text-white">To freeze</dt>
                             <dd class="mt-1">Freeze the shaped balls solid on a tray, then bag them. Bake from frozen at the
                                 same temperatures, adding 3&ndash;5 minutes.</dd>
-                        </div>
-                        <div>
-                            <dt class="font-medium text-white">For a crisper shell</dt>
-                            <dd class="mt-1">Brush the tops lightly with beaten egg before baking. Optional.</dd>
                         </div>
                     </dl>
                 </section>
@@ -262,8 +383,8 @@
                     </div>
                     <div>
                         <dt class="font-medium text-white">Two starches, one scald</dt>
-                        <dd class="mt-1">Scalded azedo gives stretch, tang and a big, crisp puff. Doce added raw, after
-                            cooling, keeps the center from going gummy.</dd>
+                        <dd class="mt-1">Scalded azedo gives stretch, tang and a big, crisp puff. Doce goes in after,
+                            unscalded, for a chewier, more compact center.</dd>
                     </div>
                     <div>
                         <dt class="font-medium text-white">Eggs under 50&deg;C</dt>
@@ -282,67 +403,81 @@
                 </dl>
             </section>
 
-            <section aria-labelledby="variations" class="mt-20">
-                <h2 id="variations" class="font-display text-2xl text-bread">Optional variations</h2>
-                <p class="text-neutral-300 leading-relaxed mt-4 max-w-2xl">Make the base recipe first. Then try one of these at
-                    a time.</p>
-                <div class="grid md:grid-cols-2 gap-5 mt-6">
-                    <div class="bg-darkCard border border-neutral-800 rounded p-5">
-                        <h3 class="font-medium text-lg">Mashed potato</h3>
-                        <p class="font-mono text-xs text-bread mt-1">+ 60 g boiled, mashed Yukon Gold or Russet</p>
-                        <p class="text-neutral-300 leading-relaxed mt-3">Softer inside, and stays soft longer. Cool the mash and
-                            add it with the polvilho doce. It carries water, so expect to use less of the second egg. After chef
-                            Bruno Perial.</p>
+            <section aria-labelledby="sources" class="mt-20">
+                <h2 id="sources" class="font-display text-2xl text-bread">Sources &amp; Technique Citations</h2>
+                <dl class="mt-5 divide-y divide-neutral-800 border-y border-neutral-800">
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">60/40 azedo to doce, scalding only the azedo</dt>
+                        <dd class="space-y-3">
+                            <a href="https://www.tasteatlas.com/pao-de-queijo/recipe" target="_blank" rel="noopener" class="block hover:text-bread">
+                                Authentic Pão de Queijo
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">TasteAtlas</span>
+                            </a>
+                        </dd>
                     </div>
-                    <div class="bg-darkCard border border-neutral-800 rounded p-5">
-                        <h3 class="font-medium text-lg">Canastra and Parmigiano</h3>
-                        <p class="font-mono text-xs text-bread mt-1">170 g Canastra + 30 g Parmigiano-Reggiano</p>
-                        <p class="text-neutral-300 leading-relaxed mt-3">More umami and a punchier, crisper crust. Replaces the
-                            200 g of Canastra. Parmigiano is salty, so drop the salt to 5 g.</p>
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">Hand pre-hydration with room-temperature water, coarse-grated cheese</dt>
+                        <dd class="space-y-3">
+                            <a href="https://www.youtube.com/watch?v=-RSGt3_8xCY" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">Pão de Queijo da Vovó Pipida</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">O Chef e a Chata / Lu Ferreira</span>
+                            </a>
+                        </dd>
                     </div>
-                </div>
-            </section>
-
-            <section aria-labelledby="videos" class="mt-20">
-                <h2 id="videos" class="font-display text-2xl text-bread">Watch</h2>
-                <ul class="mt-5 divide-y divide-neutral-800 border-y border-neutral-800">
-                    <li>
-                        <a href="https://www.youtube.com/watch?v=ZRggiGj8ON4" target="_blank" rel="noopener" class="block py-3.5 hover:text-bread">
-                            <span lang="pt-BR">O Pão de Queijo Perfeito: Técnica e Ciência do Amido</span>
-                            <span class="block font-mono text-xs text-neutral-400 mt-1">Cansei de Ser Chef</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.youtube.com/watch?v=A_HplupTeYk" target="_blank" rel="noopener" class="block py-3.5 hover:text-bread">
-                            <span lang="pt-BR">Pão de Queijo: Amador x Profissional</span>
-                            <span class="block font-mono text-xs text-neutral-400 mt-1">Mohamad Hindi, with Bruno Perial</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.youtube.com/watch?v=-RSGt3_8xCY" target="_blank" rel="noopener" class="block py-3.5 hover:text-bread">
-                            <span lang="pt-BR">Receita de Pão de Queijo da Vovó Pipida</span>
-                            <span class="block font-mono text-xs text-neutral-400 mt-1">O Chef e a Chata / Lu Ferreira</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.youtube.com/watch?v=LMftbqSEDTY" target="_blank" rel="noopener" class="block py-3.5 hover:text-bread">
-                            How to Make Pão de Queijo (Brazilian Cheese Bread)
-                            <span class="block font-mono text-xs text-neutral-400 mt-1">America's Test Kitchen</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.youtube.com/watch?v=skq_i9O_-6M" target="_blank" rel="noopener" class="block py-3.5 hover:text-bread">
-                            <span lang="pt-BR">Pão de Queijo Infalível</span>
-                            <span class="block font-mono text-xs text-neutral-400 mt-1">Nunca Vi 1 Cientista</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.youtube.com/watch?v=sTADoCpkFFc" target="_blank" rel="noopener" class="block py-3.5 hover:text-bread">
-                            <span lang="pt-BR">Polvilho doce ou polvilho azedo no pão de queijo, quais suas diferenças?</span>
-                            <span class="block font-mono text-xs text-neutral-400 mt-1">Cozinhando a Teoria / Daniel Pai</span>
-                        </a>
-                    </li>
-                </ul>
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">Full-boil milk, oil-and-butter scald, eggs emulsified one by one</dt>
+                        <dd class="space-y-3">
+                            <a href="https://www.youtube.com/watch?v=ZRggiGj8ON4" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">O Pão de Queijo Perfeito: Técnica e Ciência do Amido</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">Cansei de Ser Chef</span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">Starch gelatinization at 58&ndash;70&deg;C, cooling below 50&deg;C, reading the dough point</dt>
+                        <dd class="space-y-3">
+                            <a href="https://www.youtube.com/watch?v=skq_i9O_-6M" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">Pão de Queijo Infalível</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">Nunca Vi 1 Cientista</span>
+                            </a>
+                            <a href="https://www.fazendajotace.com.br/blogs/news/como-fazer-pao-de-queijo" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">Como fazer pão de queijo</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">Fazenda Jotacê / UFLA and UFU lab benchmarks</span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">Neutral oil, high cheese-to-starch ratio</dt>
+                        <dd class="space-y-3">
+                            <a href="https://www.umami.recipes/recipe/w6veUmrSFSeOW4yaxZhm" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">Pão de Queijo</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">Alex Atala</span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">Two-stage oven, 200&deg;C then 180&deg;C</dt>
+                        <dd class="space-y-3">
+                            <a href="https://receitas.globo.com/receitas-da-tv/e-de-casa/receita-de-pao-de-queijo.ghtml" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">Receita de pão de queijo</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">Chef Leo Paixão / Receitas Globo</span>
+                            </a>
+                            <a href="https://www.youtube.com/watch?v=LMftbqSEDTY" target="_blank" rel="noopener" class="block hover:text-bread">
+                                How to Make Pão de Queijo (Brazilian Cheese Bread)
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">America's Test Kitchen / same drop, hotter: 230&deg;C to 190&deg;C</span>
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-x-14 gap-y-2 py-4">
+                        <dt class="text-neutral-300">Polvilho doce and azedo texture compared</dt>
+                        <dd class="space-y-3">
+                            <a href="https://www.youtube.com/watch?v=sTADoCpkFFc" target="_blank" rel="noopener" class="block hover:text-bread">
+                                <span lang="pt-BR">Polvilho doce ou polvilho azedo no pão de queijo, quais suas diferenças?</span>
+                                <span class="block font-mono text-xs text-neutral-400 mt-1">Cozinhando a Teoria / Daniel Pai</span>
+                            </a>
+                        </dd>
+                    </div>
+                </dl>
             </section>
         </article>
     </main>
